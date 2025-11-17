@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Paneles admin - Login</title>
+  <style>
+    :root{
+      --bg:#0b1f40;        /* خلفية داكنة أزرق */
+      --panel:#102b55;     /* لون البطاقات */
+      --accent:#1e90ff;    /* الأزرق الفاتح لعناصر التمييز */
+      --muted:#b0c4de;     /* لون النصوص الثانوية */
+      --card:#16325c;      /* خلفية البطاقات */
+      --border:rgba(255,255,255,0.1);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      background: linear-gradient(180deg,#0b1f40 0%, #102b55 100%);
+      color:#eee;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:24px;
+    }
+    .container{width:100%;max-width:980px;}
+    header.hero{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:20px;
+    }
+    .brand{
+      font-weight:800;
+      font-size:20px;
+      color:var(--accent);
+      text-shadow:0 1px 0 rgba(0,0,0,0.6);
+    }
+    .login-card{
+      background:linear-gradient(180deg, rgba(30,144,255,0.05), rgba(30,144,255,0.02));
+      border:1px solid var(--border);
+      padding:18px;
+      border-radius:12px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.6);
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .login-fields{display:flex;gap:8px;align-items:center}
+    label{font-size:13px;color:var(--muted);}
+    input[type=text], input[type=password]{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.05);
+      color:#fff;
+      padding:10px 12px;
+      border-radius:8px;
+      width:180px;
+    }
+    button.primary{
+      background:var(--accent);
+      border:none;
+      padding:10px 14px;
+      border-radius:8px;
+      color:white;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow:0 4px 12px rgba(30,144,255,0.3);
+    }
+    .dashboard{display:none;margin-top:18px}
+    .panel{
+      background:var(--panel);
+      border:1px solid var(--border);
+      padding:18px;
+      border-radius:10px;
+      margin-bottom:12px;
+    }
+    .panel h3{margin:0 0 12px 0;color:var(--muted);font-size:14px}
+    .row{display:flex;gap:12px}
+    .col{flex:1}
+    .input, .small-input{display:block;width:100%;padding:10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:#fff}
+    .small-input{width:140px}
+    .btn-danger{background:#1c3f5c;border:none;padding:8px 10px;border-radius:8px;color:#fff;cursor:pointer}
+    .btn-subtle{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px 10px;border-radius:8px;color:var(--muted);cursor:pointer}
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    thead th{color:var(--muted);text-align:left;padding:10px;border-bottom:1px solid rgba(255,255,255,0.03)}
+    tbody td{padding:10px;border-bottom:1px solid rgba(255,255,255,0.02)}
+    .logs{font-family:monospace;background:#0b1f40;padding:12px;border-radius:8px;color:#9aa1a6;max-height:180px;overflow:auto;border:1px solid rgba(255,255,255,0.02)}
+    @media (max-width:720px){
+      .row{flex-direction:column}
+      .login-card{flex-direction:column;align-items:stretch}
+      input[type=text], input[type=password]{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="brand">Paneles admin</div>
+      <div style="color:var(--muted);font-size:13px">User: <strong style="color:#fff" id="currentUser">-</strong></div>
+    </header>
+    <div class="login-card" id="loginCard">
+      <div>
+        <label for="username">Username</label><br>
+        <input type="text" id="username" placeholder="Username" />
+      </div>
+      <div>
+        <label for="password">Password</label><br>
+        <input type="password" id="password" placeholder="Password" />
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+        <button class="primary" id="loginBtn">Login</button>
+        <small style="color:var(--muted);font-size:12px">Press to enter</small>
+      </div>
+    </div>
+
+    <div class="dashboard" id="dashboard">
+
+      <div class="panel">
+        <h3>Create Key</h3>
+        <div class="row" style="align-items:center">
+          <input class="input" id="keyCode" placeholder="Key code (e.g. san1#nsodjbd)" />
+          <input class="small-input" id="days" placeholder="Days (validity)" />
+          <input class="small-input" id="slots" placeholder="Slots (how many devices)" />
+          <button class="primary" id="createKeyBtn">Create Key</button>
+        </div>
+      </div>
+
+      <div class="panel row">
+        <div class="col">
+          <h3>Create Manager Admin</h3>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input class="input" id="mgrUser" placeholder="Manager username" />
+            <input class="input" id="mgrPass" placeholder="Manager password" />
+            <button class="primary" id="createMgrBtn">Create Manager</button>
+          </div>
+        </div>
+        <div style="width:160px">
+          <h3>Delete Manager</h3>
+          <select id="delMgrSelect" class="input">
+            <option value="">-- select manager --</option>
+          </select>
+          <div style="margin-top:8px"><button class="btn-danger" id="delMgrBtn">Delete Manager</button></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Keys</h3>
+        <table>
+          <thead>
+            <tr><th>Key</th><th>Days</th><th>Slots</th><th>Creator</th><th>Created At</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="keysTbl"></tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h3>Banned Devices (Owner)</h3>
+        <div style="display:flex;gap:8px;align-items:center">
+          <input class="input" id="banDeviceInput" placeholder="Device identifier (e.g. AndroidID)" />
+          <button class="primary" id="banDeviceBtn">Ban Device</button>
+        </div>
+        <table style="margin-top:12px">
+          <thead><tr><th>Device</th><th>Action</th></tr></thead>
+          <tbody id="bannedTbl"></tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h3>Logs (last 200 lines)</h3>
+        <div class="logs" id="logs"></div>
+      </div>
+
+    </div>
+  </div>  
+
+  <script>
+    const loginBtn = document.getElementById('loginBtn');
+    const loginCard = document.getElementById('loginCard');
+    const dashboard = document.getElementById('dashboard');
+    const currentUser = document.getElementById('currentUser');
+    const keysTbl = document.getElementById('keysTbl');
+    const logsEl = document.getElementById('logs');
+    const delMgrSelect = document.getElementById('delMgrSelect');
+    const bannedTbl = document.getElementById('bannedTbl');
+
+    const state = {
+      user:null,
+      keys: [ {key:'hw#$ayhdhd10', days:10, slots:12, creator:'MosibAdmin', createdAt: new Date().toLocaleString()} ],
+      managers: [],
+      banned: [],
+      logs: [`[${timestamp()}] Owner logged in (console)` , `[${timestamp()}] MosibAdmin created key sannso10 (days: 10, slots: 12)`]
+    };
+
+    function timestamp(){ return new Date().toISOString().replace('T',' ').split('.')[0]; }
+    function renderKeys(){
+      keysTbl.innerHTML = '';
+      state.keys.forEach((k,idx)=>{
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${escapeHtml(k.key)}</td><td>${k.days}</td><td>${k.slots}</td><td>${escapeHtml(k.creator)}</td><td>${k.createdAt}</td><td><button class='btn-danger' data-i='${idx}'>Delete</button></td>`;
+        keysTbl.appendChild(tr);
+      });
+      keysTbl.querySelectorAll('button').forEach(btn=>btn.addEventListener('click', e=>{
+        const i = +btn.dataset.i;
+        const removed = state.keys.splice(i,1)[0];
+        addLog(`${currentUser.textContent} deleted key ${removed.key}`);
+        renderKeys();
+      }));
+    }
+    function renderManagers(){
+      delMgrSelect.innerHTML = '<option value="">-- select manager --</option>';
+      state.managers.forEach(m=>{
+        const opt = document.createElement('option'); opt.value = m; opt.textContent = m; delMgrSelect.appendChild(opt);
+      })
+    }
+    function renderBanned(){
+      bannedTbl.innerHTML='';
+      state.banned.forEach((d,i)=>{
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${escapeHtml(d)}</td><td><button class='btn-subtle' data-i='${i}'>Unban</button></td>`;
+        bannedTbl.appendChild(tr);
+      });
+      bannedTbl.querySelectorAll('button').forEach(btn=>btn.addEventListener('click', ()=>{
+        const i = +btn.dataset.i; const removed = state.banned.splice(i,1)[0]; addLog(`${currentUser.textContent} unbanned device ${removed}`); renderBanned();
+      }));
+    }
+    function renderLogs(){ logsEl.innerHTML = state.logs.slice(-200).map(l=>escapeHtml(l)).join('\n'); }
+    function addLog(msg){ state.logs.push(`[${timestamp()}] ${msg}`); renderLogs(); }
+    function escapeHtml(s){ return (s+'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    renderKeys(); renderManagers(); renderBanned(); renderLogs();
+
+    loginBtn.addEventListener('click', ()=>{
+      const u = document.getElementById('username').value.trim();
+      const p = document.getElementById('password').value;
+      if(!u || !p){ alert('Please enter username and password'); return; }
+      if((u !== 'SX2TEAM' && u !== 'ABDOABDO') || p !== '1234'){
+        alert('Invalid username or password');
+        return;
+      }
+      state.user = u;
+      currentUser.textContent = u;
+      loginCard.style.display = 'none';
+      dashboard.style.display = 'block';
+      addLog(`${u} logged in`);
+    });
+
+    document.getElementById('createKeyBtn').addEventListener('click', ()=>{
+      const key = document.getElementById('keyCode').value.trim();
+      const days = parseInt(document.getElementById('days').value) || 0;
+      const slots = parseInt(document.getElementById('slots').value) || 0;
+      if(!key){ alert('Key code required'); return; }
+      state.keys.push({key, days, slots, creator: state.user||'Owner', createdAt:new Date().toLocaleString()});
+      addLog(`${state.user||'Owner'} created key ${key} (days: ${days}, slots: ${slots})`);
+      renderKeys();
+      document.getElementById('keyCode').value=''; document.getElementById('days').value=''; document.getElementById('slots').value='';
+    });
+
+    document.getElementById('createMgrBtn').addEventListener('click', ()=>{
+      const mU = document.getElementById('mgrUser').value.trim();
+      const mP = document.getElementById('mgrPass').value;
+      if(!mU || !mP){ alert('Manager username and password required'); return; }
+      state.managers.push(mU);
+      renderManagers();
+      addLog(`${state.user||'Owner'} created manager ${mU}`);
+      document.getElementById('mgrUser').value=''; document.getElementById('mgrPass').value='';
+    });
+
+    document.getElementById('delMgrBtn').addEventListener('click', ()=>{
+      const sel = delMgrSelect.value;
+      if(!sel){ alert('Select a manager to delete'); return; }
+      const i = state.managers.indexOf(sel); if(i>=0) state.managers.splice(i,1);
+      renderManagers(); addLog(`${state.user||'Owner'} deleted manager ${sel}`);
+    });
+
+    document.getElementById('banDeviceBtn').addEventListener('click', ()=>{
+      const did = document.getElementById('banDeviceInput').value.trim();
+      if(!did){ alert('Device identifier required'); return; }
+      state.banned.push(did); renderBanned(); addLog(`${state.user||'Owner'} banned device ${did}`);
+      document.getElementById('banDeviceInput').value='';
+    });
+  </script>
+</body>
+</html>
